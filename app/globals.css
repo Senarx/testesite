@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { height: 100%; background: theme(colors.paper); color: theme(colors.ink); }
+* { box-sizing: border-box; }
+
+.paper-bg {
+  background-image: theme(backgroundImage.paper-grid);
+  background-size: 40px 40px, 40px 40px;
+}
+
+@keyframes drawline { to { stroke-dashoffset: 0; } }
+@keyframes handwriting { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+.animate-drawline { animation: drawline 1.8s ease forwards; }
+.animate-handwrite { animation: handwriting 1s ease forwards; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-drawline { animation-duration: .001s; }
+  .animate-handwrite { animation-duration: .001s; }
+}
